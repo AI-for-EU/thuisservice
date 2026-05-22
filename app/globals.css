@@ -1,26 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-dutch-blue: #003DA5;
+  --color-dutch-blue-dark: #002d7a;
+  --color-dutch-blue-light: #1a57c4;
+  --color-dutch-orange: #E8630A;
+  --color-dutch-orange-dark: #c4520a;
+  --color-dutch-orange-light: #f07832;
+  --color-dutch-offwhite: #F5F3EF;
+  --color-dutch-border: #E8E4DC;
+  --color-dutch-navy: #1A1A2E;
+  --color-dutch-success: #2E7D32;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F5F3EF;
+  color: #1A1A2E;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Component utilities using plain CSS */
+.dutch-card {
+  background-color: #ffffff;
+  border: 1px solid #E8E4DC;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s;
+}
+
+.dutch-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+  border-color: rgba(0, 61, 165, 0.2);
+}
+
+.btn-primary {
+  background-color: #003DA5;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s;
+}
+.btn-primary:hover { background-color: #002d7a; }
+
+.btn-secondary {
+  background-color: #E8630A;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s;
+}
+.btn-secondary:hover { background-color: #c4520a; }
+
+.btn-outline {
+  border: 2px solid #003DA5;
+  color: #003DA5;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+  background: transparent;
+}
+.btn-outline:hover { background-color: #003DA5; color: white; }
+
+.section-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1A1A2E;
+  line-height: 1.2;
+}
+@media (min-width: 768px) { .section-heading { font-size: 2.25rem; } }
+
+.badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(0, 61, 165, 0.1);
+  color: #003DA5;
+  border: 1px solid rgba(0, 61, 165, 0.2);
+}
+
+.badge-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(232, 99, 10, 0.1);
+  color: #E8630A;
+  border: 1px solid rgba(232, 99, 10, 0.2);
+}
+
+.badge-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(0, 61, 165, 0.1);
+  color: #003DA5;
+  border: 1px solid rgba(0, 61, 165, 0.2);
+}
+
+.badge-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid #E8E4DC;
+  border-radius: 0.375rem;
+  padding: 0.625rem 0.75rem;
+  color: #1A1A2E;
+  background: white;
+  font-size: 0.875rem;
+}
+.input-field:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 61, 165, 0.3);
+  border-color: #003DA5;
+}
+
+/* De Stijl geometric background */
+.destijl-bg {
+  background-image:
+    linear-gradient(rgba(0, 61, 165, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 61, 165, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F5F3EF; }
+::-webkit-scrollbar-thumb { background: #E8E4DC; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 61, 165, 0.4); }
+
+/* Animations */
+@keyframes windmill {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-windmill { animation: windmill 1.2s linear infinite; }
+
+@keyframes fade-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-fade-up { animation: fade-up 0.4s ease-out forwards; }
